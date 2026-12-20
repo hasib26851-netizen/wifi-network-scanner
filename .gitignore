@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+build/
+dist/
+*.spec
+.pytest_cache/
+wifi-scan.csv
+wifi-scan.json
+state.json
+.DS_Store
+Thumbs.db
