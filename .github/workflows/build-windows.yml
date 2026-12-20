@@ -24,19 +24,22 @@ jobs:
         run: pip install pyinstaller
       - name: Build one-file windowed executable
         run: >
-          pyinstaller --onefile --windowed --clean --noconfirm --paths src
+          pyinstaller --onedir --windowed --clean --noconfirm --paths src
           --name WiFiNetworkScanner
           --icon assets/icon.ico
           --add-data "assets/icon.png;assets"
           main.py
+      - name: Zip the app folder
+        shell: pwsh
+        run: Compress-Archive -Path dist/WiFiNetworkScanner -DestinationPath dist/WiFiNetworkScanner-Windows.zip
       - name: Upload build artifact
         uses: actions/upload-artifact@v4
         with:
           name: WiFiNetworkScanner-windows
-          path: dist/WiFiNetworkScanner.exe
+          path: dist/WiFiNetworkScanner-Windows.zip
       - name: Publish GitHub Release (tags only)
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
-          files: dist/WiFiNetworkScanner.exe
+          files: dist/WiFiNetworkScanner-Windows.zip
           generate_release_notes: true
