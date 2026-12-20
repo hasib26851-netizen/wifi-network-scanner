@@ -24,7 +24,7 @@ jobs:
         run: pip install pyinstaller
       - name: Build one-file windowed executable
         run: >
-          pyinstaller --onefile --windowed --clean --noconfirm
+          pyinstaller --onefile --windowed --clean --noconfirm --paths src
           --name WiFiNetworkScanner
           --icon assets/icon.ico
           --add-data "assets/icon.png;assets"
